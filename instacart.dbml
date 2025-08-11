@@ -1,0 +1,40 @@
+Table aisles {
+  aisle_id int [pk]
+  aisle varchar
+}
+
+Table departments {
+  department_id int [pk]
+  department varchar
+}
+
+Table products {
+  product_id int [pk]
+  product_name varchar
+  aisle_id int [ref: > aisles.aisle_id]
+  department_id int [ref: > departments.department_id]
+}
+
+Table orders {
+  order_id int [pk]
+  user_id int
+  eval_set varchar
+  order_number int
+  order_dow int
+  order_hour_of_day int
+  days_since_prior_order float
+}
+
+Table order_products_prior {
+  order_id int [ref: > orders.order_id]
+  product_id int [ref: > products.product_id]
+  add_to_cart_order int
+  reordered bool
+}
+
+Table order_products_train {
+  order_id int [ref: > orders.order_id]
+  product_id int [ref: > products.product_id]
+  add_to_cart_order int
+  reordered bool
+}
